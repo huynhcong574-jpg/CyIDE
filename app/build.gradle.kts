@@ -6,6 +6,14 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+// The project ships its own assets/dexopt/baseline.prof{m}. Disable AGP's
+// generated profile tasks so the APK does not get a duplicate entry.
+tasks.whenTaskAdded {
+    if (name.contains("ArtProfile")) {
+        enabled = false
+    }
+}
+
 android {
     namespace = "dev.cyide.app"
     compileSdk = 36
@@ -63,14 +71,6 @@ android {
         compose = true
         buildConfig = true
         viewBinding = true
-    }
-
-    // AGP generates its own dexopt baseline profile; exclude the checked-in copy
-    // from the build inputs to avoid duplicate APK entries (file is left untouched).
-    sourceSets {
-        getByName("main") {
-            assets.getFilter().exclude("dexopt/baseline.prof", "dexopt/baseline.profm")
-        }
     }
 
     packaging {
