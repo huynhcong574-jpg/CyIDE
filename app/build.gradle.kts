@@ -73,7 +73,9 @@ android {
                 "META-INF/LICENSE*",
                 "META-INF/NOTICE*",
                 "META-INF/*.kotlin_module",
-                "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
+                "META-INF/versions/9/OSGI-INF/MANIFEST.MF",
+                "assets/dexopt/baseline.prof",
+                "assets/dexopt/baseline.profm"
             )
         }
         jniLibs {
