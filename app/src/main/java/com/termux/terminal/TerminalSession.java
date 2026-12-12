@@ -2,7 +2,6 @@ package com.termux.terminal;
 
 import android.os.Handler;
 import android.os.Message;
-import com.caverock.androidsvg.SVGParser;
 import java.io.FileDescriptor;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;

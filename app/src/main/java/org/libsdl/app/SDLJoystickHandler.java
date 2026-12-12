@@ -10,7 +10,6 @@ import android.hardware.lights.LightsRequest;
 import android.os.Build;
 import android.view.InputDevice;
 import android.view.MotionEvent;
-import com.caverock.androidsvg.SVGParser;
 import io.github.rosemoe.sora.widget.CodeEditor;
 import java.util.ArrayList;
 import java.util.Collections;

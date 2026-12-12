@@ -358,7 +358,7 @@ public class GameActivity extends SDLActivity {
         if (isFinishing()) {
             Log.d(TAG, "Activity is finishing, killing process");
             notifyGameExited();
-            Process.killProcess(Process.myPid());
+            android.os.Process.killProcess(android.os.Process.myPid());
         }
     }
 
