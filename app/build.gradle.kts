@@ -65,6 +65,14 @@ android {
         viewBinding = true
     }
 
+    // AGP generates its own dexopt baseline profile; exclude the checked-in copy
+    // from the build inputs to avoid duplicate APK entries (file is left untouched).
+    sourceSets {
+        getByName("main") {
+            assets.exclude("dexopt/baseline.prof", "dexopt/baseline.profm")
+        }
+    }
+
     packaging {
         resources {
             excludes += listOf(
