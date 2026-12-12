@@ -7,6 +7,7 @@ import android.os.ParcelFileDescriptor
 import android.provider.DocumentsContract
 import android.provider.DocumentsProvider
 import android.webkit.MimeTypeMap
+import dev.cyide.app.R
 import dev.cyide.utils.ApplicationContext
 import java.io.File
 import java.io.FileNotFoundException
