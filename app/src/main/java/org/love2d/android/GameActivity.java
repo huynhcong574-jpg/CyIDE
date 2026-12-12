@@ -87,62 +87,49 @@ public class GameActivity extends SDLActivity {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$startLogcatStreaming$0() {
-        Process process;
-        BufferedReader bufferedReader;
-        ArrayList<String> arrayList;
-        long jCurrentTimeMillis;
+        Process process = null;
+        BufferedReader reader = null;
         try {
+            int pid = android.os.Process.myPid();
+            Intent intent = new Intent("com.rk.love.ACTION_PID_MAP");
+            intent.putExtra("pid", pid);
+            intent.putExtra("gamePath", gamePath);
+            sendBroadcast(intent);
             try {
-                int iMyPid = android.os.Process.myPid();
-                Intent intent = new Intent("com.rk.love.ACTION_PID_MAP");
-                intent.putExtra("pid", iMyPid);
-                intent.putExtra("gamePath", gamePath);
-                sendBroadcast(intent);
+                Runtime.getRuntime().exec(new String[]{"logcat", "-c"}).waitFor();
+            } catch (Exception e) {
+                Log.e(TAG, "Failed to clear logcat", e);
+            }
+            process = Runtime.getRuntime().exec(new String[]{"logcat", "-v", "brief", "--pid", String.valueOf(pid)});
+            logcatProcess = process;
+            reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+            ArrayList<String> lines = new ArrayList<>();
+            long lastFlush = System.currentTimeMillis();
+            String line;
+            while ((line = reader.readLine()) != null && !Thread.currentThread().isInterrupted()) {
+                synchronized (lines) {
+                    lines.add(line);
+                }
+                long now = System.currentTimeMillis();
+                if (now - lastFlush >= 200 || lines.size() >= 100) {
+                    flushLogs(lines);
+                    lastFlush = now;
+                }
+            }
+            flushLogs(lines);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (reader != null) {
                 try {
-                    Runtime.getRuntime().exec(new String[]{"logcat", "-c"}).waitFor();
-                    while (true) {
-                        String line = bufferedReader.readLine();
-                        if (line == null || Thread.currentThread().isInterrupted()) {
-                            break;
-                            break;
-                        }
-                        synchronized (arrayList) {
-                            arrayList.add(line);
-                        }
-                        long jCurrentTimeMillis2 = System.currentTimeMillis();
-                        if (jCurrentTimeMillis2 - jCurrentTimeMillis >= 200 || arrayList.size() >= 100) {
-                            flushLogs(arrayList);
-                            jCurrentTimeMillis = jCurrentTimeMillis2;
-                        }
-                    }
-                } catch (Exception e) {
-                    Log.e(TAG, "Failed to clear logcat", e);
-                }
-                logcatProcess = Runtime.getRuntime().exec(new String[]{"logcat", "-v", "brief", "--pid", String.valueOf(iMyPid)});
-                bufferedReader = new BufferedReader(new InputStreamReader(logcatProcess.getInputStream()));
-                arrayList = new ArrayList<>();
-                jCurrentTimeMillis = System.currentTimeMillis();
-                flushLogs(arrayList);
-                process = logcatProcess;
-                if (process == null) {
-                    return;
-                }
-            } catch (Exception e2) {
-                e2.printStackTrace();
-                process = logcatProcess;
-                if (process == null) {
-                    return;
+                    reader.close();
+                } catch (IOException ignored) {
                 }
             }
-            process.destroy();
+            if (process != null) {
+                process.destroy();
+            }
             logcatProcess = null;
-        } catch (Throwable th) {
-            Process process2 = logcatProcess;
-            if (process2 != null) {
-                process2.destroy();
-                logcatProcess = null;
-            }
-            throw th;
         }
     }
 
@@ -286,21 +273,22 @@ public class GameActivity extends SDLActivity {
     }
 
     public boolean hasEmbeddedGame() {
-        InputStream inputStreamOpen;
-        AssetManager assets = getAssets();
+        InputStream inputStreamOpen = null;
         try {
+            inputStreamOpen = getAssets().open("main.lua");
+        } catch (IOException ignored) {
             try {
-                inputStreamOpen = assets.open("main.lua");
-            } catch (IOException unused) {
+                inputStreamOpen = getAssets().open("game.love");
+            } catch (IOException ignored2) {
                 return false;
             }
-        } catch (IOException unused2) {
-            inputStreamOpen = assets.open("game.love");
         }
         try {
-            inputStreamOpen.close();
+            if (inputStreamOpen != null) {
+                inputStreamOpen.close();
+            }
             return true;
-        } catch (IOException unused3) {
+        } catch (IOException ignored3) {
             return true;
         }
     }
@@ -451,45 +439,28 @@ public class GameActivity extends SDLActivity {
     /* JADX WARN: Code duplicated, block: B:20:0x0041 A[LOOP:0: B:19:0x003f->B:20:0x0041, LOOP_END] */
     /* JADX WARN: Instruction removed from duplicated block: B:18:0x003e, please report this as an issue */
     private HashMap<String, Boolean> buildFileTree(AssetManager assetManager, String str, HashMap<String, Boolean> map) {
-        String[] list;
-        Boolean bool;
         String strI = str.endsWith("/") ? str.substring(0, str.length() - 1) : str;
         try {
-            try {
-                assetManager.open(strI).close();
-                map.put(strI, Boolean.FALSE);
-                return map;
-            } catch (IOException e) {
-                Log.e(TAG, strI, e);
-                list = null;
-                bool = Boolean.TRUE;
-                map.put(str, bool);
-                if (!strI.equals(str)) {
-                    map.put(strI, bool);
-                }
-                if (list != null) {
-                    for (String str2 : list) {
-                        buildFileTree(assetManager, str + str2 + "/", map);
-                    }
-                }
-                return map;
-            }
-        } catch (FileNotFoundException unused) {
-            list = assetManager.list(strI);
-            bool = Boolean.TRUE;
-            map.put(str, bool);
+            assetManager.open(strI).close();
+            map.put(strI, Boolean.FALSE);
+            return map;
+        } catch (IOException ignored) {
+            // Not a file; treat as a directory below.
+        }
+        try {
+            String[] list = assetManager.list(strI);
+            map.put(str, Boolean.TRUE);
             if (!strI.equals(str)) {
-                map.put(strI, bool);
+                map.put(strI, Boolean.TRUE);
             }
             if (list != null) {
-                for (String str2 : list) {
-                    buildFileTree(assetManager, str + str2 + "/", map);
+                for (String child : list) {
+                    buildFileTree(assetManager, str + child + "/", map);
                 }
             }
-            return map;
-        } catch (IOException e2) {
-            Log.e(TAG, str, e2);
-            return map;
+        } catch (IOException e) {
+            Log.e(TAG, str, e);
         }
+        return map;
     }
 }
