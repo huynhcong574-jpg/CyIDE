@@ -1,0 +1,4 @@
+-keep class com.rk.love2d.api.EngineAPI { *; }
+-keep class org.love2d.android.** { *; }
+-keep class org.libsdl.app.** { *; }
+-keep class com.termux.terminal.** { *; }

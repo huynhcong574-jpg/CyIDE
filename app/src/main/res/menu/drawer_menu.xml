@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@+id/group_storage" android:checkableBehavior="single">
+        <item android:id="@+id/nav_internal" android:title="@string/nav_internal_storage" />
+        <item android:id="@+id/nav_downloads" android:title="@string/nav_downloads" />
+        <item android:id="@+id/nav_dcim" android:title="@string/nav_dcim" />
+        <item android:id="@+id/nav_music" android:title="@string/nav_music" />
+        <item android:id="@+id/nav_movies" android:title="@string/nav_movies" />
+        <item android:id="@+id/nav_documents" android:title="@string/nav_documents" />
+    </group>
+    <group android:id="@+id/group_tools">
+        <item android:id="@+id/nav_analyzer" android:title="@string/nav_analyzer" />
+        <item android:id="@+id/nav_web_share" android:title="@string/nav_web_share" />
+        <item android:id="@+id/nav_remote_ftp" android:title="@string/nav_remote_ftp" />
+        <item android:id="@+id/nav_history" android:title="@string/nav_history" />
+    </group>
+    <group android:id="@+id/group_app">
+        <item android:id="@+id/nav_theme" android:title="@string/nav_theme" />
+        <item android:id="@+id/nav_settings" android:title="@string/nav_settings" />
+    </group>
+</menu>

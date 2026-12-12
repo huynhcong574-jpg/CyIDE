@@ -1,0 +1,120 @@
+package org.libsdl.app;
+
+import android.text.Editable;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.inputmethod.BaseInputConnection;
+import android.widget.EditText;
+
+/* JADX WARN: Classes with same name are omitted, all sources:
+  assets/love-export/classes.dex
+  classes4.dex
+ */
+/* JADX INFO: compiled from: r8-map-id-6cd64a52a628ea4ae09c38d7e8d95ea5138562ad37f84f18342d678648fa643c */
+/* JADX INFO: loaded from: classes4.dex */
+class SDLInputConnection extends BaseInputConnection {
+    protected String mCommittedText;
+    protected EditText mEditText;
+
+    public SDLInputConnection(View view, boolean z) {
+        super(view, z);
+        this.mCommittedText = "";
+        this.mEditText = new EditText(SDL.getContext());
+    }
+
+    public static native void nativeCommitText(String str, int i);
+
+    public static native void nativeGenerateScancodeForUnichar(char c);
+
+    @Override // android.view.inputmethod.BaseInputConnection, android.view.inputmethod.InputConnection
+    public boolean commitText(CharSequence charSequence, int i) {
+        if (!super.commitText(charSequence, i)) {
+            return false;
+        }
+        updateText();
+        return true;
+    }
+
+    @Override // android.view.inputmethod.BaseInputConnection, android.view.inputmethod.InputConnection
+    public boolean deleteSurroundingText(int i, int i2) {
+        if (i <= 0 || i2 != 0) {
+            if (!super.deleteSurroundingText(i, i2)) {
+                return false;
+            }
+            updateText();
+            return true;
+        }
+        while (true) {
+            int i3 = i - 1;
+            if (i <= 0) {
+                return true;
+            }
+            nativeGenerateScancodeForUnichar('\b');
+            i = i3;
+        }
+    }
+
+    @Override // android.view.inputmethod.BaseInputConnection
+    public Editable getEditable() {
+        return this.mEditText.getEditableText();
+    }
+
+    @Override // android.view.inputmethod.BaseInputConnection, android.view.inputmethod.InputConnection
+    public boolean sendKeyEvent(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == 66 && SDLActivity.onNativeSoftReturnKey()) {
+            return true;
+        }
+        return super.sendKeyEvent(keyEvent);
+    }
+
+    @Override // android.view.inputmethod.BaseInputConnection, android.view.inputmethod.InputConnection
+    public boolean setComposingText(CharSequence charSequence, int i) {
+        if (!super.setComposingText(charSequence, i)) {
+            return false;
+        }
+        updateText();
+        return true;
+    }
+
+    public void updateText() {
+        Editable editable = getEditable();
+        if (editable == null) {
+            return;
+        }
+        String string = editable.toString();
+        int iMin = Math.min(string.length(), this.mCommittedText.length());
+        int iCharCount = 0;
+        while (iCharCount < iMin) {
+            int iCodePointAt = this.mCommittedText.codePointAt(iCharCount);
+            if (iCodePointAt != string.codePointAt(iCharCount)) {
+                break;
+            } else {
+                iCharCount += Character.charCount(iCodePointAt);
+            }
+        }
+        int iCharCount2 = iCharCount;
+        while (iCharCount2 < this.mCommittedText.length()) {
+            int iCodePointAt2 = this.mCommittedText.codePointAt(iCharCount2);
+            nativeGenerateScancodeForUnichar('\b');
+            iCharCount2 += Character.charCount(iCodePointAt2);
+        }
+        if (iCharCount < string.length()) {
+            String string2 = string.subSequence(iCharCount, string.length()).toString();
+            if (!SDLActivity.dispatchingKeyEvent()) {
+                int iCharCount3 = 0;
+                while (iCharCount3 < string2.length()) {
+                    int iCodePointAt3 = string2.codePointAt(iCharCount3);
+                    if (iCodePointAt3 == 10 && SDLActivity.onNativeSoftReturnKey()) {
+                        return;
+                    }
+                    if (iCodePointAt3 > 0 && iCodePointAt3 < 128) {
+                        nativeGenerateScancodeForUnichar((char) iCodePointAt3);
+                    }
+                    iCharCount3 += Character.charCount(iCodePointAt3);
+                }
+            }
+            nativeCommitText(string2, 0);
+        }
+        this.mCommittedText = string;
+    }
+}

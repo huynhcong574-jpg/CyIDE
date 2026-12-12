@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_title">CyIDE Tệp</string>
+    <string name="title_files_settings">Cài đặt trình quản lý tệp</string>
+    <string name="title_storage_analyzer">Phân tích bộ nhớ</string>
+    <string name="title_archive_viewer">Trình xem nén</string>
+    <string name="title_audio_player">Trình phát nhạc</string>
+    <string name="title_image_viewer">Xem ảnh</string>
+    <string name="title_web_share">Chia sẻ Web (HTTP)</string>
+    <string name="title_details">Thuộc tính &amp; Checksum</string>
+    <string name="title_theme">Giao diện</string>
+    <string name="title_history">Lịch sử truy cập</string>
+    <string name="nav_internal_storage">Bộ nhớ trong</string>
+    <string name="nav_downloads">Tải xuống</string>
+    <string name="nav_dcim">Ảnh &amp; Máy ảnh</string>
+    <string name="nav_music">Nhạc</string>
+    <string name="nav_movies">Video</string>
+    <string name="nav_documents">Tài liệu</string>
+    <string name="nav_analyzer">Phân tích bộ nhớ</string>
+    <string name="nav_web_share">Chia sẻ Web (HTTP)</string>
+    <string name="nav_history">Lịch sử truy cập</string>
+    <string name="nav_theme">Giao diện</string>
+    <string name="nav_settings">Cài đặt</string>
+    <string name="grant_permission">Cấp quyền</string>
+</resources>

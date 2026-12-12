@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cy_primary">#6D28D9</color>
+    <color name="cy_on_primary">#FFFFFF</color>
+    <color name="cy_primary_container">#E7DDFF</color>
+    <color name="cy_on_primary_container">#230A63</color>
+    <color name="cy_secondary">#0E7490</color>
+    <color name="cy_on_secondary">#FFFFFF</color>
+    <color name="cy_secondary_container">#C6F1F7</color>
+    <color name="cy_on_secondary_container">#00343C</color>
+    <color name="cy_tertiary">#2563EB</color>
+    <color name="cy_on_tertiary">#FFFFFF</color>
+    <color name="cy_tertiary_container">#DCE7FF</color>
+    <color name="cy_on_tertiary_container">#0A2A5C</color>
+    <color name="cy_background">#F7F5FF</color>
+    <color name="cy_surface">#FFFFFF</color>
+    <color name="cy_on_surface">#1A1530</color>
+    <color name="cy_surface_variant">#ECE8FA</color>
+    <color name="cy_on_surface_variant">#4A4570</color>
+    <color name="cy_outline">#7A74A8</color>
+    <color name="cy_divider">#DDD8F2</color>
+    <color name="cy_surface_container">#F1EEFC</color>
+    <color name="cy_surface_container_high">#EAE6FA</color>
+    <color name="cy_folder_tint">#8B5CF6</color>
+    <color name="cy_selection_bg">#228B5CF6</color>
+    <color name="cy_ink">#0A0818</color>
+
+    <!-- aliases used by the integrated file manager layouts -->
+    <color name="rs_primary">@color/cy_primary</color>
+    <color name="rs_primary_dark">@color/cy_primary_container</color>
+    <color name="rs_secondary">@color/cy_secondary</color>
+    <color name="rs_surface">@color/cy_surface</color>
+    <color name="rs_background">@color/cy_background</color>
+    <color name="rs_on_surface">@color/cy_on_surface</color>
+    <color name="rs_on_surface_muted">@color/cy_on_surface_variant</color>
+    <color name="rs_divider">@color/cy_divider</color>
+    <color name="rs_folder_tint">@color/cy_folder_tint</color>
+    <color name="rs_selection_bg">@color/cy_selection_bg</color>
+</resources>

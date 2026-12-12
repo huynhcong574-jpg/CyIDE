@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-feature android:glEsVersion="0x30000" />
+    <uses-feature
+        android:name="android.hardware.vulkan.version"
+        android:required="false"
+        android:version="0x401000" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.gamepad" android:required="false" />
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+    <uses-feature android:name="android.hardware.type.pc" android:required="false" />
+    <uses-feature android:name="android.hardware.audio.low_latency" android:required="false" />
+    <uses-feature android:name="android.hardware.audio.pro" android:required="false" />
+
+    <queries>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
+    <application
+        android:name="dev.cyide.App"
+        android:allowBackup="true"
+        android:appCategory="productivity"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true"
+        android:extractNativeLibs="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:requestLegacyExternalStorage="true"
+        android:supportsRtl="false"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/Theme.CyIDE"
+        tools:targetApi="35">
+
+        <activity
+            android:name="dev.cyide.activities.main.MainActivity"
+            android:theme="@style/Theme.CyIDE.Compose"
+            android:alwaysRetainTaskState="true"
+            android:exported="true"
+            android:inputType="textFilter"
+            android:launchMode="singleTask"
+            android:persistableMode="persistAcrossReboots"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:host="*" android:pathPattern=".*\\.love" android:scheme="file" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:host="*" android:mimeType="*/*" android:pathPattern=".*\\.love" android:scheme="file" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:host="*" android:pathPattern=".*\\.love" android:scheme="content" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:host="*" android:mimeType="*/*" android:pathPattern=".*\\.love" android:scheme="content" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:host="auth" android:pathPrefix="/callback" android:scheme="cyide" />
+            </intent-filter>
+        </activity>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <activity
+            android:name="dev.cyide.crashhandler.CrashActivity"
+            android:theme="@style/Theme.CyIDE.Compose"
+            android:exported="false" />
+        <activity
+            android:name="dev.cyide.activities.settings.SettingsActivity"
+            android:theme="@style/Theme.CyIDE.Compose"
+            android:exported="false" />
+        <activity
+            android:name="dev.cyide.project.ProjectCreatorActivity"
+            android:theme="@style/Theme.CyIDE.Compose"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="dev.cyide.extension.api.ExtensionActivity"
+            android:theme="@style/Theme.CyIDE.Compose"
+            android:exported="false" />
+        <activity
+            android:name="dev.cyide.runner.runners.web.markdown.MDViewer"
+            android:theme="@style/Theme.CyIDE.Compose"
+            android:exported="false" />
+
+        <activity
+            android:name="org.love2d.android.GameActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"
+            android:exported="true"
+            android:launchMode="singleInstance"
+            android:process=":game"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
+
+        <provider
+            android:name="dev.cyide.love2d.ProjectsProvider"
+            android:authorities="${applicationId}.loveprojects"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:icon="@mipmap/ic_launcher"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+
+        <provider
+            android:name="dev.cyide.DocumentProvider"
+            android:authorities="${applicationId}.documents"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:icon="@mipmap/ic_launcher"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+
+        <service
+            android:name="dev.cyide.settings.debugOptions.LogcatService"
+            android:exported="false" />
+
+        <!-- ===== Integrated file manager (from RSFileExplorer) ===== -->
+        <activity
+            android:name="dev.cyide.files.FileManagerActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:label="@string/files_title" />
+        <activity android:name="dev.cyide.files.module.activity.RsAnalyzeActivity" android:exported="false" android:label="@string/title_storage_analyzer" />
+        <activity android:name="dev.cyide.files.module.activity.RsZipActivity" android:exported="false" android:label="@string/title_archive_viewer" />
+        <activity android:name="dev.cyide.files.module.activity.RsAudioPlayerActivity" android:exported="false" android:label="@string/title_audio_player" />
+        <activity android:name="dev.cyide.files.module.activity.RsImageActivity" android:exported="false" android:label="@string/title_image_viewer" />
+        <activity android:name="dev.cyide.files.module.activity.RsWebShareActivity" android:exported="false" android:label="@string/title_web_share" />
+        <activity android:name="dev.cyide.files.ftpremote.RemoteFtpActivity" android:exported="false" android:label="@string/title_remote_ftp" />
+        <activity android:name="dev.cyide.files.module.activity.DetailsActivity" android:exported="false" android:label="@string/title_details" />
+        <activity android:name="dev.cyide.files.module.activity.SettingActivity" android:exported="false" android:label="@string/title_files_settings" />
+        <activity android:name="dev.cyide.files.module.activity.ThemeActivity" android:exported="false" android:label="@string/title_theme" />
+        <activity android:name="dev.cyide.files.history.VisitHistoryActivity" android:exported="false" android:label="@string/title_history" />
+        <activity android:name="dev.cyide.files.module.activity.OfficeViewerActivity" android:exported="false" android:label="@string/title_pdf_viewer" />
+        <activity android:name="dev.cyide.files.module.markdown.MarkdownViewerActivity" android:exported="false" android:label="@string/title_markdown_viewer" />
+        <activity
+            android:name="dev.cyide.files.editor.TextEditorActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:label="@string/title_text_editor" />
+        <activity
+            android:name="dev.cyide.files.player.VideoPlayerActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:label="@string/title_video_player" />
+        <service
+            android:name="dev.cyide.files.openapi.FileHttpForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <service
+            android:name="dev.cyide.files.module.audio.RsAudioPlayerService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+    </application>
+</manifest>

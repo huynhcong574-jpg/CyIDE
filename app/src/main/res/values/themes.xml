@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Faceted ("cut corner") shapes: the low-poly look for XML Material components -->
+    <style name="ShapeAppearance.CyIDE.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">cut</item>
+        <item name="cornerSize">8dp</item>
+    </style>
+    <style name="ShapeAppearance.CyIDE.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">cut</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+    <style name="ShapeAppearance.CyIDE.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">cut</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+    <style name="ShapeAppearance.CyIDE.Avatar" parent="">
+        <item name="cornerFamily">cut</item>
+        <item name="cornerSize">25%</item>
+    </style>
+
+    <!-- XML (AppCompat) screens: file manager and friends. Follows light/dark/black from ThemeManager. -->
+    <style name="Base.Theme.CyIDE" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/cy_primary</item>
+        <item name="colorOnPrimary">@color/cy_on_primary</item>
+        <item name="colorPrimaryContainer">@color/cy_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/cy_on_primary_container</item>
+        <item name="colorSecondary">@color/cy_secondary</item>
+        <item name="colorOnSecondary">@color/cy_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/cy_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/cy_on_secondary_container</item>
+        <item name="colorTertiary">@color/cy_tertiary</item>
+        <item name="colorOnTertiary">@color/cy_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/cy_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/cy_on_tertiary_container</item>
+        <item name="android:colorBackground">@color/cy_background</item>
+        <item name="colorOnBackground">@color/cy_on_surface</item>
+        <item name="colorSurface">@color/cy_surface</item>
+        <item name="colorOnSurface">@color/cy_on_surface</item>
+        <item name="colorSurfaceVariant">@color/cy_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/cy_on_surface_variant</item>
+        <item name="colorOutline">@color/cy_outline</item>
+        <item name="colorSurfaceContainer">@color/cy_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/cy_surface_container_high</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.CyIDE.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.CyIDE.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.CyIDE.Large</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:fontFamily">@font/outfit_regular</item>
+        <item name="fontFamily">@font/outfit_regular</item>
+    </style>
+    <style name="Theme.CyIDE" parent="Base.Theme.CyIDE">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Theme.CyIDE.Black" parent="Theme.CyIDE">
+        <item name="android:colorBackground">#000000</item>
+        <item name="colorSurface">#05040E</item>
+        <item name="colorSurfaceContainer">#0B0A1F</item>
+    </style>
+
+    <!-- Compose screens: palette is applied in code (CyIdeTheme); this only supplies window chrome. -->
+    <style name="Theme.CyIDE.Compose" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/cy_ink</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:fontFamily">@font/outfit_regular</item>
+        <item name="fontFamily">@font/outfit_regular</item>
+    </style>
+</resources>

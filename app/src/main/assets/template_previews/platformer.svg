@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BEE9F5"/>
+      <stop offset="100%" stop-color="#EAF9FC"/>
+    </linearGradient>
+    <linearGradient id="dirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#CE9C63"/>
+      <stop offset="100%" stop-color="#A9784A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="320" height="200" fill="url(#sky)"/>
+
+  <!-- clouds -->
+  <g fill="#FFFFFF" opacity="0.8">
+    <ellipse cx="52" cy="40" rx="24" ry="11"/>
+    <ellipse cx="72" cy="35" rx="16" ry="9"/>
+    <ellipse cx="248" cy="30" rx="20" ry="9"/>
+    <ellipse cx="264" cy="34" rx="13" ry="7"/>
+  </g>
+
+  <!-- rolling hills -->
+  <path d="M0 134 Q34 106 68 134 Q98 108 130 134 Q162 106 196 134 Q228 110 262 134 Q292 112 320 132 L320 200 L0 200 Z"
+        fill="#A9DE74" opacity="0.7"/>
+  <path d="M0 150 Q40 126 80 150 Q120 128 160 150 Q200 128 240 150 Q280 132 320 150 L320 200 L0 200 Z"
+        fill="#8FD14F" opacity="0.85"/>
+
+  <!-- floating brick platforms -->
+  <g>
+    <rect x="46" y="112" width="56" height="16" rx="3" fill="#A9613B"/>
+    <rect x="46" y="112" width="56" height="6" rx="3" fill="#C4794F"/>
+    <rect x="192" y="90" width="62" height="16" rx="3" fill="#A9613B"/>
+    <rect x="192" y="90" width="62" height="6" rx="3" fill="#C4794F"/>
+  </g>
+
+  <!-- coins -->
+  <g fill="#F7C948" stroke="#D19E22" stroke-width="2">
+    <circle cx="62" cy="98" r="7"/>
+    <circle cx="80" cy="98" r="7"/>
+    <circle cx="212" cy="76" r="7"/>
+    <circle cx="232" cy="76" r="7"/>
+  </g>
+
+  <!-- ground, split by a pit -->
+  <rect x="0" y="166" width="116" height="34" fill="url(#dirt)"/>
+  <rect x="164" y="166" width="156" height="34" fill="url(#dirt)"/>
+  <rect x="0" y="158" width="116" height="10" fill="#93DA22"/>
+  <rect x="164" y="158" width="156" height="10" fill="#93DA22"/>
+  <g fill="#7EC415" opacity="0.55">
+    <path d="M0 168 L14 158 L28 168 L42 158 L56 168 L70 158 L84 168 L98 158 L112 168 L116 164 L116 168 Z"/>
+    <path d="M164 168 L178 158 L192 168 L206 158 L220 168 L234 158 L248 168 L262 158 L276 168 L290 158 L304 168 L320 160 L320 168 Z"/>
+  </g>
+  <!-- shadowed inner faces of the pit -->
+  <rect x="116" y="158" width="4" height="42" fill="#5E4426" opacity="0.5"/>
+  <rect x="160" y="158" width="4" height="42" fill="#5E4426" opacity="0.5"/>
+
+  <!-- bushes -->
+  <g fill="#6DBE45">
+    <ellipse cx="24" cy="158" rx="14" ry="9"/>
+    <ellipse cx="36" cy="160" rx="10" ry="7"/>
+    <ellipse cx="286" cy="158" rx="13" ry="8"/>
+  </g>
+
+  <!-- slime enemy -->
+  <g>
+    <path d="M234 160 Q234 140 250 140 Q266 140 266 160 Z" fill="#7BC943"/>
+    <path d="M234 160 Q234 150 250 150 Q266 150 266 160 Z" fill="#8FD65B"/>
+    <circle cx="243" cy="152" r="2.6" fill="#2A4710"/>
+    <circle cx="257" cy="152" r="2.6" fill="#2A4710"/>
+  </g>
+
+  <!-- goal flag -->
+  <g>
+    <rect x="292" y="112" width="3.5" height="50" rx="1.5" fill="#C6CBD3"/>
+    <path d="M295 114 L318 123 L295 132 Z" fill="#6DBE45"/>
+  </g>
+
+  <!-- player, mid-jump over the pit -->
+  <g transform="translate(122,94)">
+    <rect x="5" y="16" width="22" height="24" rx="9" fill="#7FD9B8"/>
+    <rect x="7" y="36" width="7" height="10" rx="3.5" fill="#57BE99"/>
+    <rect x="18" y="34" width="7" height="10" rx="3.5" fill="#57BE99"/>
+    <circle cx="16" cy="13" r="13" fill="#C6F0E2" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="16" cy="14" r="8.5" fill="#7FD9B8"/>
+    <circle cx="12.8" cy="13" r="2.3" fill="#17453A"/>
+    <circle cx="19.2" cy="13" r="2.3" fill="#17453A"/>
+    <path d="M12.5 18 Q16 20.4 19.5 18" stroke="#17453A" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

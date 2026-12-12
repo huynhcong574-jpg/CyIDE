@@ -1,0 +1,72 @@
+Third-party assets bundled with this template
+=============================================
+
+All artwork and sound effects come from Kenney (https://kenney.nl) and are
+released under Creative Commons Zero (CC0):
+https://creativecommons.org/publicdomain/zero/1.0/
+
+You may use them in personal and commercial projects. Credit is not required,
+but it is appreciated.
+
+Artwork
+-------
+  Platformer Pack Redux
+  by Kenney Vleugels for Kenney (www.kenney.nl)
+
+  assets/background.png
+  assets/tiles/*        (ground, brick, crate, spikes, spring, scenery)
+  assets/enemies/*      (slime, snail, frog, fly)
+  assets/player/*       (alien stand / walk / jump / hit)
+  assets/items/*        (coin, gem, goal flag)
+  assets/hud/*          (coin, hearts)
+
+Sound effects
+-------------
+  Digital Audio
+  by Kenney Vleugels (Kenney.nl)
+
+  assets/sounds/jump.ogg
+  assets/sounds/coin.ogg
+  assets/sounds/hurt.ogg
+
+  Impact Sounds (1.0)
+  Created/distributed by Kenney (www.kenney.nl)
+
+  assets/sounds/stomp.ogg
+  assets/sounds/land.ogg
+
+The original license text for each pack is reproduced below.
+
+-------------------------------------------------------------------------------
+
+Platformer Pack Redux
+	by Kenney Vleugels for Kenney (www.kenney.nl)
+
+	License (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	You may use these graphics in personal and commercial projects.
+	Credit (Kenney or www.kenney.nl) would be nice but is not mandatory.
+
+-------------------------------------------------------------------------------
+
+Digital Audio
+	by Kenney Vleugels (Kenney.nl)
+
+	License (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	You may use these assets in personal and commercial projects.
+	Credit (Kenney or www.kenney.nl) would be nice but is not mandatory.
+
+-------------------------------------------------------------------------------
+
+Impact Sounds (1.0)
+	Created/distributed by Kenney (www.kenney.nl)
+	Creation date: 19-12-2019
+
+	License: (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	This content is free to use in personal, educational and commercial projects.
+	Support us by crediting Kenney or www.kenney.nl (this is not mandatory)

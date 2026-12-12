@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_title">CyIDE Files</string>
+    <string name="title_files_settings">File Manager Settings</string>
+    <string name="title_storage_analyzer">Storage Analyzer</string>
+    <string name="title_archive_viewer">Archive Explorer</string>
+    <string name="title_audio_player">Audio Player</string>
+    <string name="title_image_viewer">Image Viewer</string>
+    <string name="title_web_share">Web Share (HTTP)</string>
+    <string name="title_remote_ftp">Remote FTP / SFTP</string>
+    <string name="title_details">Properties &amp; Checksums</string>
+    <string name="title_settings">Settings</string>
+    <string name="title_theme">Theme</string>
+    <string name="title_history">Visit History</string>
+    <string name="title_pdf_viewer">Document &amp; PDF Viewer</string>
+    <string name="title_markdown_viewer">Markdown Viewer</string>
+    <string name="title_text_editor">Text &amp; Code Editor</string>
+    <string name="title_video_player">Video Player</string>
+
+    <string name="action_search">Search</string>
+    <string name="action_sort">Sort</string>
+    <string name="action_view_mode">View Mode</string>
+    <string name="action_new_folder">New Folder</string>
+    <string name="action_new_file">New File</string>
+    <string name="action_paste">Paste</string>
+    <string name="action_select_all">Select All</string>
+    <string name="action_clear_selection">Clear Selection</string>
+    <string name="action_settings">Settings</string>
+
+    <string name="nav_internal_storage">Internal Storage</string>
+    <string name="nav_downloads">Downloads</string>
+    <string name="nav_dcim">Pictures &amp; Camera</string>
+    <string name="nav_music">Music &amp; Audio</string>
+    <string name="nav_movies">Videos</string>
+    <string name="nav_documents">Documents</string>
+    <string name="nav_analyzer">Storage Analyzer</string>
+    <string name="nav_web_share">Web Share (HTTP)</string>
+    <string name="nav_remote_ftp">Remote FTP / SFTP</string>
+    <string name="nav_history">Visit History</string>
+    <string name="nav_theme">Theme</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="permission_storage_title">All Files Access Required</string>
+    <string name="permission_storage_msg">CyIDE Files needs All Files Access permission to browse, copy, compress, and manage files on your device.</string>
+    <string name="grant_permission">Grant Permission</string>
+</resources>
