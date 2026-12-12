@@ -173,9 +173,9 @@ public class SDLSurface extends SurfaceView implements SurfaceHolder.Callback, V
     /* JADX WARN: Code duplicated, block: B:16:0x0045  */
     @Override // android.hardware.SensorEventListener
     public void onSensorChanged(SensorEvent sensorEvent) {
-        float f;
-        float f2;
-        float f3;
+        float f = 0.0f;
+        float f2 = 0.0f;
+        float f3 = 0.0f;
         if (sensorEvent.sensor.getType() == 1) {
             int rotation = this.mDisplay.getRotation();
             int i = 0;
@@ -218,10 +218,10 @@ public class SDLSurface extends SurfaceView implements SurfaceHolder.Callback, V
 
     @Override // android.view.View.OnTouchListener
     public boolean onTouch(View view, MotionEvent motionEvent) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
         int deviceId = motionEvent.getDeviceId();
         int pointerCount = motionEvent.getPointerCount();
         int actionMasked = motionEvent.getActionMasked();
@@ -290,11 +290,11 @@ public class SDLSurface extends SurfaceView implements SurfaceHolder.Callback, V
     /* JADX WARN: Code duplicated, block: B:56:0x0036 A[EXC_TOP_SPLITTER, SYNTHETIC] */
     @Override // android.view.SurfaceHolder.Callback
     public void surfaceChanged(SurfaceHolder surfaceHolder, int i, int i2, int i3) {
-        int i4;
-        int i5;
-        float f;
+        int i4 = 0;
+        int i5 = 0;
+        float f = 0.0f;
         int requestedOrientation;
-        boolean z;
+        boolean z = false;
         Log.v("SDL", "surfaceChanged()");
         if (SDLActivity.mSingleton == null) {
             return;
