@@ -69,7 +69,7 @@ android {
     // from the build inputs to avoid duplicate APK entries (file is left untouched).
     sourceSets {
         getByName("main") {
-            assets.exclude("dexopt/baseline.prof", "dexopt/baseline.profm")
+            assets.getFilter().exclude("dexopt/baseline.prof", "dexopt/baseline.profm")
         }
     }
 
