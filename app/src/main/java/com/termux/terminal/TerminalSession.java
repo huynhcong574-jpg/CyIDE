@@ -54,7 +54,7 @@ public final class TerminalSession extends TerminalOutput {
                     }
                     throw th;
                 }
-            } catch (IOException unused) {
+            } catch (Exception unused) {
             }
         }
     }
