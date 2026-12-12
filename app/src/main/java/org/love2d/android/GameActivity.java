@@ -8,7 +8,7 @@ import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Process;
+import java.lang.Process;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.util.Log;
@@ -93,7 +93,7 @@ public class GameActivity extends SDLActivity {
         long jCurrentTimeMillis;
         try {
             try {
-                int iMyPid = Process.myPid();
+                int iMyPid = android.os.Process.myPid();
                 Intent intent = new Intent("com.rk.love.ACTION_PID_MAP");
                 intent.putExtra("pid", iMyPid);
                 intent.putExtra("gamePath", gamePath);

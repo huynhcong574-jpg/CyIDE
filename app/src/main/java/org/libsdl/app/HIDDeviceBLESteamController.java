@@ -82,18 +82,18 @@ class HIDDeviceBLESteamController extends BluetoothGattCallback implements HIDDe
 
     private void enableNotification(final UUID uuid) {
         queueGattOperation(GattOperation.enableNotification(this.mGatt, uuid, 500));
-        this.mHandler.postDelayed(new Runnable(this) { // from class: org.libsdl.app.HIDDeviceBLESteamController.3
+        this.mHandler.postDelayed(new Runnable() { // from class: org.libsdl.app.HIDDeviceBLESteamController.3
             @Override // java.lang.Runnable
             public void run() {
-                if (this.mHasEnabledNotifications) {
+                if (HIDDeviceBLESteamController.this.mHasEnabledNotifications) {
                     return;
                 }
-                if (!this.mHasSeenInputUpdate) {
-                    this.queueGattOperation(GattOperation.enableNotification(this.mGatt, uuid, 500));
+                if (!HIDDeviceBLESteamController.this.mHasSeenInputUpdate) {
+                    HIDDeviceBLESteamController.this.queueGattOperation(GattOperation.enableNotification(HIDDeviceBLESteamController.this.mGatt, uuid, 500));
                 } else {
                     Log.w(HIDDeviceBLESteamController.TAG, "WriteDescriptor has never returned, but we've seen input reports. Moving on with controller initialization.");
-                    this.mHasEnabledNotifications = true;
-                    this.enableValveMode();
+                    HIDDeviceBLESteamController.this.mHasEnabledNotifications = true;
+                    HIDDeviceBLESteamController.this.enableValveMode();
                 }
             }
         }, 1000L);
@@ -282,10 +282,10 @@ class HIDDeviceBLESteamController extends BluetoothGattCallback implements HIDDe
                     this.mGatt = connectGatt(false);
                 }
             }
-            this.mHandler.postDelayed(new Runnable(this) { // from class: org.libsdl.app.HIDDeviceBLESteamController.1
+            this.mHandler.postDelayed(new Runnable() { // from class: org.libsdl.app.HIDDeviceBLESteamController.1
                 @Override // java.lang.Runnable
                 public void run() {
-                    this.checkConnectionForChromebookIssue();
+                    HIDDeviceBLESteamController.this.checkConnectionForChromebookIssue();
                 }
             }, 10000L);
         }

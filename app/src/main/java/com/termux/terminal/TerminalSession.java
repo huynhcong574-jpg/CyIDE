@@ -20,7 +20,7 @@ public final class TerminalSession extends TerminalOutput {
             try {
                 FileInputStream fileInputStream = new FileInputStream((FileDescriptor) null);
                 try {
-                    if (fileInputStream.read(new byte[SVGParser.ENTITY_WATCH_BUFFER_SIZE]) != -1) {
+                    if (fileInputStream.read(new byte[4096]) != -1) {
                         throw null;
                     }
                     fileInputStream.close();

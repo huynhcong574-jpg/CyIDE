@@ -8,6 +8,7 @@ import android.content.ClipData;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.PorterDuff;
@@ -41,7 +42,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 import io.github.rosemoe.sora.text.Content;
 import io.github.rosemoe.sora.widget.CodeEditor;
-import io.github.rosemoe.sora.widget.minimap.MinimapRenderer;
 import java.util.ArrayList;
 import java.util.Hashtable;
 import java.util.Locale;
@@ -199,9 +199,9 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
             if (window2 != null) {
                 Object obj2 = message.obj;
                 if (!(obj2 instanceof Integer) || ((Integer) obj2).intValue() == 0) {
-                    window2.clearFlags(CodeEditor.FLAG_DRAW_SOFT_WRAP);
+                    window2.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 } else {
-                    window2.addFlags(CodeEditor.FLAG_DRAW_SOFT_WRAP);
+                    window2.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 }
             }
         }
@@ -331,7 +331,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
                 return 90;
             }
             if (rotation == 2) {
-                return MinimapRenderer.ContentAlpha;
+                return 180;
             }
             if (rotation == 3) {
                 return 270;
@@ -371,7 +371,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
     public static boolean getManifestEnvironmentVariables() {
         Bundle bundle;
         try {
-            if (getContext() == null || (bundle = getContext().getPackageManager().getApplicationInfo(getContext().getPackageName(), CodeEditor.FLAG_DRAW_SOFT_WRAP).metaData) == null) {
+            if (getContext() == null || (bundle = getContext().getPackageManager().getApplicationInfo(getContext().getPackageName(), PackageManager.GET_META_DATA).metaData) == null) {
                 return false;
             }
             for (String str : bundle.keySet()) {
@@ -876,7 +876,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
             return false;
         }
         try {
-            sDLActivity.runOnUiThread(new Runnable(str, i, i2, i3, i4) { // from class: org.libsdl.app.SDLActivity.1OneShotTask
+            sDLActivity.runOnUiThread(new Runnable() { // from class: org.libsdl.app.SDLActivity.1OneShotTask
                 private final int mDuration;
                 private final int mGravity;
                 private final String mMessage;
@@ -1052,7 +1052,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
             linearLayout2.setBackgroundColor(i);
         }
         alertDialogCreate.setView(linearLayout2);
-        alertDialogCreate.setOnKeyListener(new DialogInterface.OnKeyListener(this) { // from class: org.libsdl.app.SDLActivity.6
+        alertDialogCreate.setOnKeyListener(new DialogInterface.OnKeyListener() { // from class: org.libsdl.app.SDLActivity.6
             @Override // android.content.DialogInterface.OnKeyListener
             public boolean onKey(DialogInterface dialogInterface, int i9, KeyEvent keyEvent) {
                 Button button2 = (Button) sparseArray.get(i9);
@@ -1209,7 +1209,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             builder.setMessage("An error occurred while trying to start the application. Please try again and/or reinstall." + System.getProperty("line.separator") + System.getProperty("line.separator") + "Error: " + message);
             builder.setTitle("SDL Error");
-            builder.setPositiveButton("Exit", new DialogInterface.OnClickListener(this) { // from class: org.libsdl.app.SDLActivity.1
+            builder.setPositiveButton("Exit", new DialogInterface.OnClickListener() { // from class: org.libsdl.app.SDLActivity.1
                 @Override // android.content.DialogInterface.OnClickListener
                 public void onClick(DialogInterface dialogInterface, int i) {
                     SDLActivity.mSingleton.finish();

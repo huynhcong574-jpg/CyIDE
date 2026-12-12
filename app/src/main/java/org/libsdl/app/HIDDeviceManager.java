@@ -354,10 +354,10 @@ public class HIDDeviceManager {
             while (it2.hasNext()) {
                 connectBluetoothDevice((BluetoothDevice) it2.next());
             }
-            this.mHandler.postDelayed(new Runnable(this) { // from class: org.libsdl.app.HIDDeviceManager.3
+            this.mHandler.postDelayed(new Runnable() { // from class: org.libsdl.app.HIDDeviceManager.3
                 @Override // java.lang.Runnable
                 public void run() {
-                    this.chromebookConnectionHandler();
+                    HIDDeviceManager.this.chromebookConnectionHandler();
                 }
             }, 10000L);
         }
